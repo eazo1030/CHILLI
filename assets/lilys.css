@@ -751,10 +751,14 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
 }
 
 /* ==========================================================================
-   Gummy runner lane — its own strip directly above the promise bar. This is
-   normal page flow (not an absolute overlay pinned to the hero), so it can
-   never collide with hero artwork, product cards, or the promise-bar text.
+   Gummy runner lane — preserved for a future implementation, but intentionally
+   parked on the current storefront. Hiding the runway removes both the motion
+   and the vertical lane it reserved above the promise bar. Remove only this
+   display rule when the design is ready to return.
    ========================================================================== */
+.lc-gummy-runway { display: none; }
+
+/* Preserved gummy-runner design and motion system. */
 .lc-gummy-runway {
   background:
     radial-gradient(circle at 12% 50%, rgba(230, 59, 46, 0.1), transparent 28%),
@@ -1706,10 +1710,27 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   .lc-hero:not(.lc-hero--graphic) .lc-hero__seal { height: 9.5rem; right: -1rem; top: -2.5rem; }
   .lc-hero:not(.lc-hero--graphic) .lc-hero__seal strong { font-size: 1.3rem; }
 
-  .lc-hero-slider__button { height: 4rem; width: 4rem; }
-  .lc-hero-slider__button--previous { left: 1.2rem; }
-  .lc-hero-slider__button--next { right: 1.2rem; }
-  .lc-hero-slider__dots { bottom: 1.4rem; }
+  .lc-hero-slider--graphic {
+    aspect-ratio: auto;
+    padding-bottom: 4.8rem;
+  }
+  .lc-hero__media--graphic {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .lc-hero-slider__button {
+    background: rgba(255, 255, 255, 0.12);
+    bottom: 0.4rem;
+    font-size: 2.5rem;
+    height: 4rem;
+    top: auto;
+    transform: none;
+    width: 4rem;
+  }
+  .lc-hero-slider__button:hover { transform: scale(1.05); }
+  .lc-hero-slider__button--previous { left: calc(50% - 11rem); }
+  .lc-hero-slider__button--next { right: calc(50% - 11rem); }
+  .lc-hero-slider__dots { bottom: 1.85rem; }
   .lc-gummy-runway { height: clamp(6.6rem, 13vw, 8.2rem); }
   .lc-gummy-runner { width: clamp(5rem, 12vw, 6.5rem); }
 

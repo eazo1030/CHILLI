@@ -1,17 +1,17 @@
 {%- comment -%} v2026-08-08 graphic slideshow rebuild {%- endcomment -%}
 {%- liquid
-  assign slide_1_product = all_products['chili-strawberry-belts-two-pack-4oz']
-  assign slide_1_sour = all_products['copy-of-chili-apple-sour-belts']
-  assign slide_1_watermelon = all_products['chili-watermelon-gummies-two-pack-4oz']
+  assign slide_1_mango = all_products['chili-dried-mango']
+  assign slide_1_plum = all_products['chili-lavashak-fruit-roll']
+  assign slide_1_peach = all_products['chili-peach-gummies-two-pack-4oz']
 
   assign slide_2_blueberry = all_products['chili-blueberry-belts-two-pack-4oz']
   assign slide_2_mango = all_products['chili-dried-mango']
   assign slide_2_apple = all_products['chili-apple-belts-two-pack-4oz']
   assign slide_2_strawberry = all_products['chili-strawberry-belts-two-pack-4oz']
 
-  assign slide_3_mango = all_products['chili-dried-mango']
-  assign slide_3_plum = all_products['chili-lavashak-fruit-roll']
-  assign slide_3_peach = all_products['chili-peach-gummies-two-pack-4oz']
+  assign slide_3_strawberry = all_products['chili-strawberry-belts-two-pack-4oz']
+  assign slide_3_sour = all_products['copy-of-chili-apple-sour-belts']
+  assign slide_3_watermelon = all_products['chili-watermelon-gummies-two-pack-4oz']
 -%}
 
 <section class="lc-hero lc-hero--graphic lc-hero-2026-08-08" aria-labelledby="LcHeroHeading-{{ section.id }}">
@@ -34,29 +34,32 @@
       >
         <img
           class="lc-hero__image lc-hero__image--graphic"
-          src="{{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_url }}"
-          alt="Sweet. Sour. Spicy. Chamoy-coated gummy candy with a kick."
+          src="{{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_url }}"
+          alt="The perfect sweet-heat balance: dried mango, plum fruit roll, and peach gummies."
           width="1280"
           height="720"
           loading="eager"
           fetchpriority="high"
         >
-        <div class="lc-hero__hotspots" aria-hidden="{% if slide_1_product == blank and slide_1_sour == blank and slide_1_watermelon == blank %} true {% else %} false {% endif %}">
-          {%- if slide_1_product != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_1_product.url }}" style="left:53.1%;top:13.9%;width:25.8%;height:42.4%;">
-              <span class="visually-hidden">Shop {{ slide_1_product.title | escape }}</span>
+        <div class="lc-hero__hotspots" aria-hidden="{% if slide_1_mango == blank and slide_1_plum == blank and slide_1_peach == blank %} true {% else %} false {% endif %}">
+          {%- if slide_1_mango != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_1_mango.url }}" style="left:5.5%;top:13.2%;width:20.3%;height:41.7%;">
+              <span class="visually-hidden">Shop {{ slide_1_mango.title | escape }}</span>
             </a>
           {%- endif -%}
-          {%- if slide_1_sour != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_1_sour.url }}" style="left:46.5%;top:58.3%;width:16.0%;height:29.9%;">
-              <span class="visually-hidden">Shop {{ slide_1_sour.title | escape }}</span>
+          {%- if slide_1_plum != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_1_plum.url }}" style="left:31.3%;top:6.9%;width:17.2%;height:33.3%;">
+              <span class="visually-hidden">Shop {{ slide_1_plum.title | escape }}</span>
             </a>
           {%- endif -%}
-          {%- if slide_1_watermelon != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_1_watermelon.url }}" style="left:71.5%;top:55.6%;width:14.5%;height:32.6%;">
-              <span class="visually-hidden">Shop {{ slide_1_watermelon.title | escape }}</span>
+          {%- if slide_1_peach != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_1_peach.url }}" style="left:21.1%;top:41.7%;width:22.7%;height:38.9%;">
+              <span class="visually-hidden">Shop {{ slide_1_peach.title | escape }}</span>
             </a>
           {%- endif -%}
+          <a class="lc-hero__hotspot" href="{{ routes.collections_url }}/new-duo-bundles" style="left:55.2%;top:72.4%;width:19.1%;height:8.1%;">
+            <span class="visually-hidden">Shop Lily's Chilies sweet-heat candy</span>
+          </a>
         </div>
       </div>
 
@@ -96,6 +99,9 @@
               <span class="visually-hidden">Shop {{ slide_2_strawberry.title | escape }}</span>
             </a>
           {%- endif -%}
+          <a class="lc-hero__hotspot" href="{{ routes.all_products_collection_url }}" style="left:39.7%;top:79.4%;width:20.7%;height:8.2%;">
+            <span class="visually-hidden">Shop all Lily's Chilies flavors</span>
+          </a>
         </div>
       </div>
 
@@ -108,28 +114,31 @@
       >
         <img
           class="lc-hero__image lc-hero__image--graphic"
-          src="{{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_url }}"
-          alt="The perfect sweet-heat balance. Soft, chewy candy tossed in a mouthwatering chili blend."
+          src="{{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_url }}"
+          alt="Sweet. Sour. Spicy. Strawberry belts, sour strings, and watermelon gummies."
           width="1280"
           height="720"
           loading="lazy"
         >
-        <div class="lc-hero__hotspots" aria-hidden="{% if slide_3_mango == blank and slide_3_plum == blank and slide_3_peach == blank %} true {% else %} false {% endif %}">
-          {%- if slide_3_mango != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_3_mango.url }}" style="left:5.5%;top:13.2%;width:20.3%;height:41.7%;">
-              <span class="visually-hidden">Shop {{ slide_3_mango.title | escape }}</span>
+        <div class="lc-hero__hotspots" aria-hidden="{% if slide_3_strawberry == blank and slide_3_sour == blank and slide_3_watermelon == blank %} true {% else %} false {% endif %}">
+          {%- if slide_3_strawberry != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_3_strawberry.url }}" style="left:53.1%;top:13.9%;width:25.8%;height:42.4%;">
+              <span class="visually-hidden">Shop {{ slide_3_strawberry.title | escape }}</span>
             </a>
           {%- endif -%}
-          {%- if slide_3_plum != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_3_plum.url }}" style="left:31.3%;top:6.9%;width:17.2%;height:33.3%;">
-              <span class="visually-hidden">Shop {{ slide_3_plum.title | escape }}</span>
+          {%- if slide_3_sour != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_3_sour.url }}" style="left:46.5%;top:58.3%;width:16.0%;height:29.9%;">
+              <span class="visually-hidden">Shop {{ slide_3_sour.title | escape }}</span>
             </a>
           {%- endif -%}
-          {%- if slide_3_peach != blank -%}
-            <a class="lc-hero__hotspot" href="{{ slide_3_peach.url }}" style="left:21.1%;top:41.7%;width:22.7%;height:38.9%;">
-              <span class="visually-hidden">Shop {{ slide_3_peach.title | escape }}</span>
+          {%- if slide_3_watermelon != blank -%}
+            <a class="lc-hero__hotspot" href="{{ slide_3_watermelon.url }}" style="left:71.5%;top:55.6%;width:14.5%;height:32.6%;">
+              <span class="visually-hidden">Shop {{ slide_3_watermelon.title | escape }}</span>
             </a>
           {%- endif -%}
+          <a class="lc-hero__hotspot" href="{{ routes.all_products_collection_url }}" style="left:6.6%;top:69.0%;width:15.2%;height:7.6%;">
+            <span class="visually-hidden">Shop all Lily's Chilies candy</span>
+          </a>
         </div>
       </div>
 
