@@ -44,10 +44,56 @@
     const dots = [...root.querySelectorAll('[data-lc-slide-dot]')];
     const previousButton = root.querySelector('[data-lc-slide-previous]');
     const nextButton = root.querySelector('[data-lc-slide-next]');
+    const toggleButton = root.querySelector('[data-lc-slide-toggle]');
+    const pauseIcon = toggleButton?.querySelector('[data-lc-toggle-pause]');
+    const playIcon = toggleButton?.querySelector('[data-lc-toggle-play]');
+    const hero = root.closest('.lc-hero--graphic');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const autoplayDelay = Math.max(1000, Number.parseInt(root.dataset.lcAutoplayDelay || '6000', 10));
 
     if (!slides.length) return;
 
     let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
+    let autoplayEnabled = !reducedMotionQuery.matches;
+    let autoplayTimer = null;
+
+    const stopAutoplay = () => {
+      if (autoplayTimer === null) return;
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = null;
+    };
+
+    const canAutoplay = () => (
+      slides.length > 1
+      && autoplayEnabled
+      && !document.hidden
+    );
+
+    const updateToggleButton = () => {
+      if (!toggleButton) return;
+      const label = autoplayEnabled ? 'Pause automatic slideshow' : 'Play automatic slideshow';
+      toggleButton.setAttribute('aria-label', label);
+      toggleButton.setAttribute('title', label);
+      toggleButton.classList.toggle('is-paused', !autoplayEnabled);
+      root.setAttribute('aria-live', autoplayEnabled ? 'off' : 'polite');
+      if (pauseIcon) pauseIcon.hidden = !autoplayEnabled;
+      if (playIcon) playIcon.hidden = autoplayEnabled;
+    };
+
+    const updateBackdrop = (slide) => {
+      if (!hero) return;
+      const image = slide.querySelector('.lc-hero__image--graphic');
+      if (!image) return;
+
+      const applyBackdrop = () => {
+        if (!slide.classList.contains('is-active')) return;
+        const source = image.currentSrc || image.src;
+        if (source) hero.style.setProperty('--lc-hero-backdrop-image', `url(${JSON.stringify(source)})`);
+      };
+
+      applyBackdrop();
+      if (!image.complete) image.addEventListener('load', applyBackdrop, { once: true });
+    };
 
     const showSlide = (requestedIndex) => {
       activeIndex = (requestedIndex + slides.length) % slides.length;
@@ -69,27 +115,80 @@
         if (active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
+      root.dataset.lcActiveSlide = String(activeIndex);
+      updateBackdrop(slides[activeIndex]);
     };
 
-    previousButton?.addEventListener('click', () => showSlide(activeIndex - 1));
-    nextButton?.addEventListener('click', () => showSlide(activeIndex + 1));
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      const playing = canAutoplay();
+      root.dataset.lcAutoplayState = playing ? 'playing' : 'paused';
+      if (!playing) return;
+      autoplayTimer = window.setTimeout(() => {
+        showSlide(activeIndex + 1);
+        scheduleAutoplay();
+      }, autoplayDelay);
+    };
+
+    const showManualSlide = (requestedIndex) => {
+      showSlide(requestedIndex);
+      scheduleAutoplay();
+    };
+
+    previousButton?.addEventListener('click', () => showManualSlide(activeIndex - 1));
+    nextButton?.addEventListener('click', () => showManualSlide(activeIndex + 1));
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const index = Number.parseInt(dot.dataset.lcSlideDot || '0', 10);
-        showSlide(index);
+        showManualSlide(index);
       });
+    });
+
+    toggleButton?.addEventListener('click', () => {
+      autoplayEnabled = !autoplayEnabled;
+      updateToggleButton();
+      scheduleAutoplay();
     });
 
     root.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
-      showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      showManualSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
     });
+
+    root.addEventListener('focusin', (event) => {
+      if (!event.target.matches(':focus-visible')) return;
+      autoplayEnabled = false;
+      updateToggleButton();
+      scheduleAutoplay();
+    });
+
+    const handleVisibilityChange = () => scheduleAutoplay();
+    const handleReducedMotionChange = (event) => {
+      if (event.matches) autoplayEnabled = false;
+      updateToggleButton();
+      scheduleAutoplay();
+    };
+    const handleSectionUnload = (event) => {
+      if (!event.target.contains(root)) return;
+      stopAutoplay();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('shopify:section:unload', handleSectionUnload);
+      if (reducedMotionQuery.removeEventListener) reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+      else reducedMotionQuery.removeListener?.(handleReducedMotionChange);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('shopify:section:unload', handleSectionUnload);
+    if (reducedMotionQuery.addEventListener) reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+    else reducedMotionQuery.addListener?.(handleReducedMotionChange);
 
     fitHeroToInitialViewport(root);
 
     root.dataset.lcHeroSliderReady = 'true';
     showSlide(activeIndex);
+    updateToggleButton();
+    scheduleAutoplay();
   };
 
   const initHeroSliders = (scope = document) => {

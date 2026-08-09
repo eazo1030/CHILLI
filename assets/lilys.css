@@ -274,7 +274,10 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
    preserved in a 3840×2160 super-resolution master; invisible hotspot links
    sit over each product bag without painting over the artwork.
    ========================================================================== */
-.section--lilys-hero { background: #1c0f22; }
+.section--lilys-hero {
+  background: #1c0f22;
+  overflow: hidden;
+}
 
 .lc-eyebrow {
   color: var(--lc-chili);
@@ -288,15 +291,32 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
 .lc-eyebrow--light { color: var(--lc-saffron); }
 
 .lc-hero--graphic {
-  background: #8f1d1b;
+  background: #1c0f22;
+  isolation: isolate;
   overflow: hidden;
   position: relative;
+}
+
+.lc-hero--graphic::before {
+  background-image: var(--lc-hero-backdrop-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+  filter: blur(2.8rem) saturate(1.15);
+  inset: -4rem;
+  opacity: 0.96;
+  pointer-events: none;
+  position: absolute;
+  transform: scale(1.08);
+  z-index: 0;
 }
 
 .lc-hero-slider--graphic {
   aspect-ratio: 16 / 9;
   position: relative;
   width: 100%;
+  z-index: 1;
 }
 
 .lc-hero__media--graphic {
@@ -380,16 +400,27 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   cursor: pointer;
   display: flex;
   font: inherit;
-  font-size: 3rem;
   height: 4.4rem;
   justify-content: center;
-  line-height: 1;
+  line-height: 0;
+  padding: 0;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   transition: background 180ms ease, transform 180ms var(--lc-ease);
   width: 4.4rem;
   z-index: 6;
+}
+
+.lc-hero-slider__button svg {
+  display: block;
+  fill: none;
+  height: 2rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  width: 2rem;
 }
 
 .lc-hero-slider__button:hover {
@@ -428,6 +459,55 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
 .lc-hero-slider__dot[aria-current="true"] {
   background: var(--lc-saffron);
   width: 2.8rem;
+}
+
+.lc-hero-slider__toggle {
+  align-items: center;
+  appearance: none;
+  background: rgba(37, 18, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  bottom: 0.85rem;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 3.4rem;
+  justify-content: center;
+  left: calc(50% + 7rem);
+  padding: 0;
+  position: absolute;
+  transition: background 180ms ease, transform 180ms var(--lc-ease);
+  width: 3.4rem;
+  z-index: 6;
+}
+
+.lc-hero-slider__toggle:hover {
+  background: var(--lc-chili-dark);
+  transform: scale(1.06);
+}
+
+.lc-hero-slider__toggle span {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.lc-hero-slider__toggle [hidden] { display: none; }
+
+.lc-hero-slider__toggle svg {
+  display: block;
+  fill: none;
+  height: 1.6rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  width: 1.6rem;
+}
+
+.lc-hero-slider__toggle [data-lc-toggle-play] svg {
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 /* --------------------------------------------------------------------------
@@ -1748,9 +1828,13 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
     width: 4rem;
   }
   .lc-hero-slider__button:hover { transform: scale(1.05); }
-  .lc-hero-slider__button--previous { left: calc(50% - 11rem); }
-  .lc-hero-slider__button--next { right: calc(50% - 11rem); }
+  .lc-hero-slider__button--previous { left: 2rem; }
+  .lc-hero-slider__button--next { right: 2rem; }
   .lc-hero-slider__dots { bottom: 1.85rem; }
+  .lc-hero-slider__toggle {
+    bottom: 0.7rem;
+    left: calc(50% + 4rem);
+  }
   .lc-gummy-runway { height: clamp(6.6rem, 13vw, 8.2rem); }
   .lc-gummy-runner { width: clamp(5rem, 12vw, 6.5rem); }
 
@@ -1857,6 +1941,10 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   .lc-hero-slider--graphic.lc-hero-slider--viewport-fit .lc-hero-slider__button--previous { left: 1rem; }
   .lc-hero-slider--graphic.lc-hero-slider--viewport-fit .lc-hero-slider__button--next { right: 1rem; }
   .lc-hero-slider--graphic.lc-hero-slider--viewport-fit .lc-hero-slider__dots { bottom: 0.8rem; }
+  .lc-hero-slider--graphic.lc-hero-slider--viewport-fit .lc-hero-slider__toggle {
+    bottom: 0.4rem;
+    left: calc(50% + 6.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
