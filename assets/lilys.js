@@ -6,6 +6,26 @@
 (() => {
   let frameRequested = false;
 
+  const fitHeroToInitialViewport = (root) => {
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    const documentTop = root.getBoundingClientRect().top + window.scrollY;
+    const shouldFitInitialViewport = documentTop < viewportHeight;
+    root.classList.toggle('lc-hero-slider--viewport-fit', shouldFitInitialViewport);
+    root.closest('.lc-hero--graphic')?.classList.toggle('lc-hero--viewport-fit', shouldFitInitialViewport);
+
+    if (!shouldFitInitialViewport) {
+      root.style.removeProperty('--lc-hero-fit-height');
+      return;
+    }
+
+    const availableHeight = Math.max(1, Math.floor(viewportHeight - documentTop));
+    root.style.setProperty('--lc-hero-fit-height', `${availableHeight}px`);
+  };
+
+  const fitAllHeroesToInitialViewport = () => {
+    document.querySelectorAll('[data-lc-hero-slider]').forEach(fitHeroToInitialViewport);
+  };
+
   const render = () => {
     frameRequested = false;
     document.body.classList.toggle('lc-scrolled', window.scrollY > 24);
@@ -65,6 +85,8 @@
       event.preventDefault();
       showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
     });
+
+    fitHeroToInitialViewport(root);
 
     root.dataset.lcHeroSliderReady = 'true';
     showSlide(activeIndex);
@@ -179,7 +201,8 @@
   initHeroSliders();
   initProductExplorers();
   window.addEventListener('scroll', requestRender, { passive: true });
-  window.addEventListener('resize', requestRender, { passive: true });
+  window.addEventListener('resize', fitAllHeroesToInitialViewport, { passive: true });
+  window.visualViewport?.addEventListener('resize', fitAllHeroesToInitialViewport, { passive: true });
   document.addEventListener('shopify:section:load', (event) => {
     requestRender();
     initHeroSliders(event.target);

@@ -34,10 +34,19 @@
       >
         <img
           class="lc-hero__image lc-hero__image--graphic"
-          src="{{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_url }}"
+          src="{{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '1600x' }}"
+          srcset="
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '750x' }} 750w,
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '1100x' }} 1100w,
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '1600x' }} 1600w,
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '2200x' }} 2200w,
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_img_url: '3200x' }} 3200w,
+            {{ 'lilys-hero-slide-sweet-heat-balance.jpg' | asset_url }} 3840w
+          "
+          sizes="100vw"
           alt="The perfect sweet-heat balance: dried mango, plum fruit roll, and peach gummies."
-          width="1280"
-          height="720"
+          width="3840"
+          height="2160"
           loading="eager"
           fetchpriority="high"
         >
@@ -72,10 +81,19 @@
       >
         <img
           class="lc-hero__image lc-hero__image--graphic"
-          src="{{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_url }}"
+          src="{{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '1600x' }}"
+          srcset="
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '750x' }} 750w,
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '1100x' }} 1100w,
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '1600x' }} 1600w,
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '2200x' }} 2200w,
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_img_url: '3200x' }} 3200w,
+            {{ 'lilys-hero-slide-whats-your-flavor.jpg' | asset_url }} 3840w
+          "
+          sizes="100vw"
           alt="What's your flavor? Pick a bag. Take a bite. Feel the sweet heat."
-          width="1280"
-          height="720"
+          width="3840"
+          height="2160"
           loading="lazy"
         >
         <div class="lc-hero__hotspots" aria-hidden="{% if slide_2_blueberry == blank and slide_2_mango == blank and slide_2_apple == blank and slide_2_strawberry == blank %} true {% else %} false {% endif %}">
@@ -114,10 +132,19 @@
       >
         <img
           class="lc-hero__image lc-hero__image--graphic"
-          src="{{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_url }}"
+          src="{{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '1600x' }}"
+          srcset="
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '750x' }} 750w,
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '1100x' }} 1100w,
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '1600x' }} 1600w,
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '2200x' }} 2200w,
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_img_url: '3200x' }} 3200w,
+            {{ 'lilys-hero-slide-sweet-sour-spicy.jpg' | asset_url }} 3840w
+          "
+          sizes="100vw"
           alt="Sweet. Sour. Spicy. Strawberry belts, sour strings, and watermelon gummies."
-          width="1280"
-          height="720"
+          width="3840"
+          height="2160"
           loading="lazy"
         >
         <div class="lc-hero__hotspots" aria-hidden="{% if slide_3_strawberry == blank and slide_3_sour == blank and slide_3_watermelon == blank %} true {% else %} false {% endif %}">
