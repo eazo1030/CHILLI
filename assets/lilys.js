@@ -86,12 +86,14 @@
     const playIcon = toggleButton?.querySelector('[data-lc-toggle-play]');
     const hero = root.closest('.lc-hero--graphic');
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const autoplayAllowed = root.dataset.lcAutoplay !== 'false';
     const autoplayDelay = Math.max(1000, Number.parseInt(root.dataset.lcAutoplayDelay || '6000', 10));
 
     if (!slides.length) return;
 
     let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
-    let autoplayEnabled = !reducedMotionQuery.matches;
+    let autoplayEnabled = autoplayAllowed && !reducedMotionQuery.matches;
+    let pointerPaused = false;
     let autoplayTimer = null;
 
     const stopAutoplay = () => {
@@ -103,6 +105,7 @@
     const canAutoplay = () => (
       slides.length > 1
       && autoplayEnabled
+      && !pointerPaused
       && !document.hidden
     );
 
@@ -200,6 +203,14 @@
       scheduleAutoplay();
     });
 
+    const handlePointerEnter = () => {
+      pointerPaused = true;
+      scheduleAutoplay();
+    };
+    const handlePointerLeave = () => {
+      pointerPaused = false;
+      scheduleAutoplay();
+    };
     const handleVisibilityChange = () => scheduleAutoplay();
     const handleReducedMotionChange = (event) => {
       if (event.matches) autoplayEnabled = false;
@@ -209,12 +220,16 @@
     const handleSectionUnload = (event) => {
       if (!event.target.contains(root)) return;
       stopAutoplay();
+      root.removeEventListener('pointerenter', handlePointerEnter);
+      root.removeEventListener('pointerleave', handlePointerLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('shopify:section:unload', handleSectionUnload);
       if (reducedMotionQuery.removeEventListener) reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
       else reducedMotionQuery.removeListener?.(handleReducedMotionChange);
     };
 
+    root.addEventListener('pointerenter', handlePointerEnter);
+    root.addEventListener('pointerleave', handlePointerLeave);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     document.addEventListener('shopify:section:unload', handleSectionUnload);
     if (reducedMotionQuery.addEventListener) reducedMotionQuery.addEventListener('change', handleReducedMotionChange);

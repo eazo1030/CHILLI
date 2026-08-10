@@ -4,6 +4,14 @@
     assign hero_product = all_products['chili-gusherz']
   endif
 
+  assign hero_collection = section.settings.product_collection
+  if hero_collection == blank
+    assign hero_collection = collections['all']
+  endif
+
+  assign slide_limit = section.settings.product_limit | default: 6
+  assign autoplay_delay = section.settings.autoplay_interval | default: 5 | times: 1000
+
   assign desktop_image = section.settings.desktop_image
   assign mobile_image = section.settings.mobile_image
   assign hero_image = desktop_image
@@ -46,6 +54,31 @@
     assign hero_secondary_label = 'Build a Variety Pack'
     assign primary_link = routes.all_products_collection_url
     assign secondary_link = '/products/variety-pack'
+  endif
+
+  assign slide_count = 0
+  if hero_product != blank and hero_image != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+
+  if hero_collection != blank and hero_collection.products_count > 0
+    for product in hero_collection.products
+      if slide_count >= slide_limit
+        break
+      endif
+      if hero_product != blank and product.id == hero_product.id
+        continue
+      endif
+
+      assign product_image = product.featured_media.preview_image
+      if product_image == blank and product.featured_image != blank
+        assign product_image = product.featured_image
+      endif
+
+      if product_image != blank
+        assign slide_count = slide_count | plus: 1
+      endif
+    endfor
   endif
 -%}
 
@@ -90,51 +123,166 @@
       <div class="lc-static-hero__orb lc-static-hero__orb--one" aria-hidden="true"></div>
       <div class="lc-static-hero__orb lc-static-hero__orb--two" aria-hidden="true"></div>
 
-      <div class="lc-static-hero__frame">
-        {%- if hero_image != blank -%}
-          <picture class="lc-static-hero__picture">
-            {%- if mobile_image != blank -%}
-              <source
-                media="(max-width: 749px)"
-                srcset="
-                  {{ mobile_image | image_url: width: 360 }} 360w,
-                  {{ mobile_image | image_url: width: 520 }} 520w,
-                  {{ mobile_image | image_url: width: 720 }} 720w,
-                  {{ mobile_image | image_url: width: 900 }} 900w
-                "
-                sizes="(max-width: 749px) 88vw"
-              >
-            {%- endif -%}
-            <source
-              media="(min-width: 750px)"
-              srcset="
-                {{ hero_image | image_url: width: 720 }} 720w,
-                {{ hero_image | image_url: width: 980 }} 980w,
-                {{ hero_image | image_url: width: 1300 }} 1300w,
-                {{ hero_image | image_url: width: 1600 }} 1600w
-              "
-              sizes="(min-width: 990px) 48vw, 82vw"
+      <div
+        class="lc-static-hero__frame lc-static-hero__frame--slider"
+        data-lc-hero-slider
+        data-lc-autoplay="{% if section.settings.enable_autoplay == false %}false{% else %}true{% endif %}"
+        data-lc-autoplay-delay="{{ autoplay_delay }}"
+        data-lc-slide-count="{{ slide_count }}"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured product slideshow"
+      >
+        {%- if slide_count > 0 -%}
+          {%- assign rendered_count = 0 -%}
+
+          {%- if hero_product != blank and hero_image != blank -%}
+            <div
+              class="lc-static-hero__slide lc-hero-slide--graphic is-active"
+              data-lc-hero-slide
+              data-lc-slide-index="0"
+              aria-hidden="false"
             >
-            <img
-              class="lc-static-hero__image"
-              src="{{ hero_image | image_url: width: 980 }}"
-              alt="{{ hero_alt | escape }}"
-              width="{{ hero_image.width }}"
-              height="{{ hero_image.height }}"
-              loading="eager"
-              fetchpriority="high"
-            >
-          </picture>
+              <picture class="lc-static-hero__picture">
+                {%- if mobile_image != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="
+                      {{ mobile_image | image_url: width: 360 }} 360w,
+                      {{ mobile_image | image_url: width: 520 }} 520w,
+                      {{ mobile_image | image_url: width: 720 }} 720w,
+                      {{ mobile_image | image_url: width: 900 }} 900w
+                    "
+                    sizes="(max-width: 749px) 88vw"
+                  >
+                {%- endif -%}
+                <source
+                  media="(min-width: 750px)"
+                  srcset="
+                    {{ hero_image | image_url: width: 720 }} 720w,
+                    {{ hero_image | image_url: width: 980 }} 980w,
+                    {{ hero_image | image_url: width: 1300 }} 1300w,
+                    {{ hero_image | image_url: width: 1600 }} 1600w
+                  "
+                  sizes="(min-width: 990px) 48vw, 82vw"
+                >
+                <img
+                  class="lc-static-hero__image lc-hero__image--graphic"
+                  src="{{ hero_image | image_url: width: 980 }}"
+                  alt="{{ hero_alt | escape }}"
+                  width="{{ hero_image.width }}"
+                  height="{{ hero_image.height }}"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+              </picture>
+
+              <a class="lc-static-hero__hotspot lc-hero__hotspot" href="{{ hero_product.url }}">
+                <span class="visually-hidden">Shop {{ hero_product.title | escape }}</span>
+              </a>
+
+              <a class="lc-static-hero__product" href="{{ hero_product.url }}">
+                <span class="lc-static-hero__product-kicker">Featured candy</span>
+                <span class="lc-static-hero__product-title">{{ hero_product.title | escape }}</span>
+                <span class="lc-static-hero__product-price">{{ hero_product.price | money }}</span>
+              </a>
+            </div>
+            {%- assign rendered_count = rendered_count | plus: 1 -%}
+          {%- endif -%}
+
+          {%- if hero_collection != blank and hero_collection.products_count > 0 -%}
+            {%- for product in hero_collection.products -%}
+              {%- if rendered_count >= slide_limit -%}
+                {%- break -%}
+              {%- endif -%}
+              {%- if hero_product != blank and product.id == hero_product.id -%}
+                {%- continue -%}
+              {%- endif -%}
+
+              {%- liquid
+                assign product_image = product.featured_media.preview_image
+                if product_image == blank and product.featured_image != blank
+                  assign product_image = product.featured_image
+                endif
+                assign product_alt = product_image.alt
+                if product_alt == blank
+                  assign product_alt = product.title
+                endif
+              -%}
+
+              {%- if product_image != blank -%}
+                <div
+                  class="lc-static-hero__slide lc-hero-slide--graphic{% if rendered_count == 0 %} is-active{% endif %}"
+                  data-lc-hero-slide
+                  data-lc-slide-index="{{ rendered_count }}"
+                  aria-hidden="{% if rendered_count == 0 %}false{% else %}true{% endif %}"
+                  {% if rendered_count != 0 %}tabindex="-1"{% endif %}
+                >
+                  <picture class="lc-static-hero__picture">
+                    <source
+                      media="(min-width: 750px)"
+                      srcset="
+                        {{ product_image | image_url: width: 720 }} 720w,
+                        {{ product_image | image_url: width: 980 }} 980w,
+                        {{ product_image | image_url: width: 1300 }} 1300w,
+                        {{ product_image | image_url: width: 1600 }} 1600w
+                      "
+                      sizes="(min-width: 990px) 48vw, 82vw"
+                    >
+                    <img
+                      class="lc-static-hero__image lc-hero__image--graphic"
+                      src="{{ product_image | image_url: width: 980 }}"
+                      alt="{{ product_alt | escape }}"
+                      width="{{ product_image.width }}"
+                      height="{{ product_image.height }}"
+                      loading="{% if rendered_count == 0 %}eager{% else %}lazy{% endif %}"
+                      {% if rendered_count == 0 %}fetchpriority="high"{% endif %}
+                    >
+                  </picture>
+
+                  <a class="lc-static-hero__hotspot lc-hero__hotspot" href="{{ product.url }}">
+                    <span class="visually-hidden">Shop {{ product.title | escape }}</span>
+                  </a>
+
+                  <a class="lc-static-hero__product" href="{{ product.url }}">
+                    <span class="lc-static-hero__product-kicker">Featured candy</span>
+                    <span class="lc-static-hero__product-title">{{ product.title | escape }}</span>
+                    <span class="lc-static-hero__product-price">{{ product.price | money }}</span>
+                  </a>
+                </div>
+                {%- assign rendered_count = rendered_count | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+          {%- if slide_count > 1 -%}
+            <button class="lc-hero-slider__button lc-hero-slider__button--previous" type="button" data-lc-slide-previous aria-label="Show previous product">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button class="lc-hero-slider__button lc-hero-slider__button--next" type="button" data-lc-slide-next aria-label="Show next product">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+
+            <div class="lc-hero-slider__dots" aria-label="Choose featured product">
+              {%- assign last_slide_index = slide_count | minus: 1 -%}
+              {%- for slide_index in (0..last_slide_index) -%}
+                <button
+                  class="lc-hero-slider__dot{% if forloop.first %} is-active{% endif %}"
+                  type="button"
+                  data-lc-slide-dot="{{ slide_index }}"
+                  aria-label="Show product {{ forloop.index }} of {{ slide_count }}"
+                  {% if forloop.first %}aria-current="true"{% endif %}
+                ></button>
+              {%- endfor -%}
+            </div>
+
+            <button class="lc-hero-slider__toggle" type="button" data-lc-slide-toggle aria-label="Pause automatic slideshow">
+              <span data-lc-toggle-pause aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span>
+              <span data-lc-toggle-play aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6V6Z"/></svg></span>
+            </button>
+          {%- endif -%}
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg lc-static-hero__placeholder' }}
-        {%- endif -%}
-
-        {%- if hero_product != blank -%}
-          <a class="lc-static-hero__product" href="{{ hero_product.url }}">
-            <span class="lc-static-hero__product-kicker">Featured candy</span>
-            <span class="lc-static-hero__product-title">{{ hero_product.title | escape }}</span>
-            <span class="lc-static-hero__product-price">{{ hero_product.price | money }}</span>
-          </a>
         {%- endif -%}
       </div>
 
@@ -165,10 +313,14 @@
     { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "Build a Variety Pack" },
     { "type": "url", "id": "secondary_link", "label": "Secondary link" },
     { "type": "text", "id": "rating_text", "label": "Social proof text", "default": "4.7 stars from 1,446 real reviews" },
-    { "type": "product", "id": "product", "label": "Featured product" },
-    { "type": "image_picker", "id": "desktop_image", "label": "Desktop hero image" },
-    { "type": "image_picker", "id": "mobile_image", "label": "Mobile hero image" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Lily's Chilies chamoy candy bags" }
+    { "type": "product", "id": "product", "label": "First featured product" },
+    { "type": "collection", "id": "product_collection", "label": "Hero slideshow collection" },
+    { "type": "range", "id": "product_limit", "label": "Maximum product slides", "min": 2, "max": 8, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "enable_autoplay", "label": "Autoplay product slideshow", "default": true },
+    { "type": "range", "id": "autoplay_interval", "label": "Autoplay interval", "min": 3, "max": 9, "step": 1, "unit": "s", "default": 5 },
+    { "type": "image_picker", "id": "desktop_image", "label": "First slide desktop image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "First slide mobile image" },
+    { "type": "text", "id": "image_alt", "label": "First slide image alt text", "default": "Lily's Chilies chamoy candy bags" }
   ],
   "presets": [
     { "name": "Lily responsive hero" }

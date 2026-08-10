@@ -14,7 +14,11 @@
         "product": "chili-gusherz",
         "desktop_image": "",
         "mobile_image": "",
-        "image_alt": "Lily's Chilies chamoy gummy candy bags"
+        "image_alt": "Lily's Chilies chamoy gummy candy bags",
+        "product_collection": "all",
+        "product_limit": 6,
+        "enable_autoplay": true,
+        "autoplay_interval": 5
       }
     },
     "lilys_marquee": {
@@ -42,13 +46,7 @@
     },
     "lilys_editorial": {
       "type": "lilys-candy-editorial",
-      "settings": {
-        "eyebrow": "PICK YOUR COLOR",
-        "heading": "Big flavor looks <em>this good.</em>",
-        "text": "<p>Colorful fruit candy, a tangy chamoy coating, and the chili finish that makes every bite unmistakably Lily's.</p>",
-        "button_label": "Shop candy belts",
-        "button_link": "shopify://collections/new-duo-bundles"
-      }
+      "settings": {}
     },
     "17074478967d24ad69": {
       "type": "apps",

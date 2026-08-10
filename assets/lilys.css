@@ -2100,6 +2100,30 @@ body {
   position: relative;
 }
 
+.lc-static-hero__frame.lc-static-hero__frame--slider {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+}
+
+.lc-static-hero__slide {
+  display: grid;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: clamp(2rem, 3.5vw, 4.5rem);
+  place-items: center;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 520ms var(--lc-ease);
+  z-index: 0;
+}
+
+.lc-static-hero__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
 .lc-static-hero__picture,
 .lc-static-hero__image {
   display: block;
@@ -2112,6 +2136,19 @@ body {
   object-position: center;
   position: relative;
   z-index: 2;
+}
+
+.lc-static-hero__hotspot {
+  border-radius: inherit;
+  display: block;
+  inset: 0;
+  z-index: 3;
+}
+
+.lc-static-hero__hotspot:hover,
+.lc-static-hero__hotspot:focus-visible {
+  background: rgba(255, 253, 248, 0.12);
+  box-shadow: inset 0 0 0 0.3rem rgba(255, 253, 248, 0.76);
 }
 
 .lc-static-hero__placeholder {
@@ -2133,7 +2170,8 @@ body {
   padding: 1.5rem 1.8rem;
   position: absolute;
   text-decoration: none;
-  z-index: 4;
+  transition: color 180ms ease, transform 180ms var(--lc-ease);
+  z-index: 5;
 }
 
 .lc-static-hero__product:hover {
@@ -2197,6 +2235,44 @@ body {
   opacity: 0.22;
   right: 8%;
   width: clamp(5rem, 8vw, 10rem);
+}
+
+.lc-static-hero__frame .lc-hero-slider__button {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(37, 18, 15, 0.16);
+  box-shadow: 0 1rem 2.6rem rgba(37, 18, 15, 0.16);
+  color: var(--lc-ink);
+  height: 3.9rem;
+  width: 3.9rem;
+}
+
+.lc-static-hero__frame .lc-hero-slider__button:hover {
+  background: var(--lc-chili);
+  color: #fff;
+}
+
+.lc-static-hero__frame .lc-hero-slider__button--previous { left: 1.4rem; }
+.lc-static-hero__frame .lc-hero-slider__button--next { right: 1.4rem; }
+
+.lc-static-hero__frame .lc-hero-slider__dots {
+  bottom: 1.35rem;
+}
+
+.lc-static-hero__frame .lc-hero-slider__dot {
+  background: rgba(255, 253, 248, 0.8);
+  border-color: rgba(37, 18, 15, 0.38);
+}
+
+.lc-static-hero__frame .lc-hero-slider__toggle {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(37, 18, 15, 0.16);
+  box-shadow: 0 0.8rem 2rem rgba(37, 18, 15, 0.14);
+  color: var(--lc-ink);
+}
+
+.lc-static-hero__frame .lc-hero-slider__toggle:hover {
+  background: var(--lc-chili);
+  color: #fff;
 }
 
 .lc-promise-bar__list li {
@@ -2677,6 +2753,35 @@ html.lc-discount-ready iframe[src*="privy" i] {
     max-width: 30rem;
     padding: 1.6rem;
     width: 100%;
+  }
+
+  .lc-static-hero__frame.lc-static-hero__frame--slider {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+  }
+
+  .lc-static-hero__slide {
+    padding: 1.6rem 1.6rem 6.4rem;
+  }
+
+  .lc-static-hero__frame .lc-hero-slider__button {
+    height: 3.6rem;
+    width: 3.6rem;
+  }
+
+  .lc-static-hero__frame .lc-hero-slider__button--previous { left: 0.8rem; }
+  .lc-static-hero__frame .lc-hero-slider__button--next { right: 0.8rem; }
+
+  .lc-static-hero__frame .lc-hero-slider__dots {
+    bottom: auto;
+    top: 1.1rem;
+  }
+
+  .lc-static-hero__frame .lc-hero-slider__toggle {
+    bottom: auto;
+    left: auto;
+    right: 1rem;
+    top: 0.9rem;
   }
 
   .lc-static-hero__product {
