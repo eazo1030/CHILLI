@@ -977,68 +977,21 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   padding: clamp(8rem, 10vw, 13rem) 0;
 }
 
-.lc-product-explorer__controls { margin-bottom: clamp(3.5rem, 5vw, 6rem); }
-
-.lc-product-explorer__all-row {
-  align-items: center;
-  display: flex;
-  gap: 2rem;
-  justify-content: space-between;
-  margin-bottom: 1.6rem;
-}
-
-.lc-product-explorer__prompt {
+.lc-product-explorer__title {
   color: var(--lc-ink);
-  font-size: 1.35rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  margin: 0;
-  text-transform: uppercase;
+  font-family: ui-rounded, "Avenir Next Rounded", "Avenir Next", var(--font-heading-family), sans-serif;
+  font-size: clamp(4.8rem, 6.4vw, 8.4rem);
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  margin: 0 0 clamp(3rem, 4vw, 5rem);
+  max-width: 11ch;
 }
 
-.lc-product-filter-all {
-  align-items: center;
-  appearance: none;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(37, 18, 15, 0.14);
-  border-radius: 999px;
-  color: var(--lc-ink);
-  cursor: pointer;
-  display: inline-flex;
-  font: inherit;
-  font-size: 1.2rem;
-  font-weight: 900;
-  gap: 0.9rem;
-  letter-spacing: 0.07em;
-  padding: 1rem 1.4rem;
-  text-transform: uppercase;
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms var(--lc-ease);
-}
-
-.lc-product-filter-all:hover { transform: translateY(-0.2rem); }
-
-.lc-product-filter-all.is-active,
-.lc-product-filter-all[aria-pressed="true"] {
-  background: var(--lc-ink);
-  border-color: var(--lc-ink);
-  color: #fff;
-}
-
-.lc-product-filter-all__count {
-  align-items: center;
-  background: var(--lc-chili);
-  border-radius: 999px;
-  color: #fff;
-  display: inline-flex;
-  height: 2.2rem;
-  justify-content: center;
-  min-width: 2.2rem;
-  padding-inline: 0.55rem;
-}
+.lc-product-explorer__controls { margin-bottom: clamp(4rem, 5vw, 6.5rem); }
 
 .lc-product-explorer__categories {
   display: grid;
-  gap: 1.6rem;
+  gap: 2rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -1053,11 +1006,11 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   cursor: pointer;
   display: grid;
   font: inherit;
-  gap: 1.2rem;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  min-height: 17rem;
+  gap: 1.35rem;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  min-height: 19.25rem;
   overflow: hidden;
-  padding: 1.8rem 1.5rem;
+  padding: 2.15rem 1.8rem;
   position: relative;
   text-align: left;
   transition: background 200ms ease, border-color 200ms ease, box-shadow 220ms ease, transform 240ms var(--lc-ease);
@@ -1105,15 +1058,15 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   align-self: stretch;
   display: flex;
   justify-content: center;
-  margin: -1.2rem 0 -1.8rem -1.1rem;
-  min-height: 13rem;
+  margin: -1.4rem 0 -2.2rem -1.35rem;
+  min-height: 15rem;
   position: relative;
   z-index: 1;
 }
 
 .lc-product-category__mascot img {
   display: block;
-  height: 14.5rem;
+  height: 16.5rem;
   object-fit: contain;
   transform-origin: 50% 80%;
   width: 100%;
@@ -1134,43 +1087,43 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-bottom: 2.8rem;
+  padding-bottom: 3.1rem;
   position: relative;
   z-index: 1;
 }
 
 .lc-product-category__eyebrow {
   color: var(--lc-category);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   font-weight: 900;
   letter-spacing: 0.11em;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .lc-product-category__copy strong {
   font-family: ui-rounded, "Avenir Next Rounded", "Avenir Next", var(--font-heading-family), sans-serif;
-  font-size: 1.9rem;
+  font-size: 2.15rem;
   line-height: 1.05;
 }
 
 .lc-product-category__copy small {
   color: var(--lc-ink-soft);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   line-height: 1.35;
-  margin-top: 0.8rem;
+  margin-top: 0.9rem;
 }
 
 .lc-product-category__count {
   background: color-mix(in srgb, var(--lc-category) 12%, #fff);
   border-radius: 999px;
   color: var(--lc-category);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 900;
   letter-spacing: 0.08em;
-  padding: 0.55rem 0.8rem;
-  bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  bottom: 1.15rem;
   position: absolute;
-  right: 1rem;
+  right: 1.15rem;
   text-transform: uppercase;
   top: auto;
   z-index: 2;
@@ -1844,7 +1797,7 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   .lc-section-heading--split { gap: 2.5rem; }
   .lc-section-heading h2 { font-size: clamp(3.8rem, 12vw, 5.4rem); }
   .lc-flavors { padding: 7rem 0; }
-  .lc-product-explorer__all-row { align-items: flex-start; flex-direction: column; gap: 1.2rem; }
+  .lc-product-explorer__title { font-size: clamp(4.4rem, 13vw, 6rem); margin-bottom: 2.8rem; }
 
   .lc-product-explorer__categories {
     grid-auto-columns: calc(100vw - 8rem);
@@ -1856,7 +1809,7 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
     scroll-padding-left: 0;
     scroll-snap-type: x mandatory;
   }
-  .lc-product-category { min-height: 16rem; scroll-snap-align: start; }
+  .lc-product-category { min-height: 18.5rem; scroll-snap-align: start; }
   .lc-product-explorer__grid { gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lc-product-explorer__badge { font-size: 0.72rem; left: 0.8rem; max-width: calc(100% - 1.6rem); top: 0.8rem; }
   .lc-product-explorer__footer { align-items: stretch; flex-direction: column; text-align: center; }

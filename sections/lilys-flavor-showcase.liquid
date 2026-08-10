@@ -3,17 +3,7 @@
   if product_collection == blank
     assign product_collection = collections['all']
   endif
-  assign display_eyebrow = section.settings.eyebrow
-  assign display_heading = section.settings.heading
-  assign display_text = section.settings.text
   assign display_initial_limit = section.settings.initial_limit
-
-  if display_heading contains 'Every sweet-heat craving'
-    assign display_eyebrow = 'SHOP BY CRAVING'
-    assign display_heading = 'Pick your sweet-heat mood.'
-    assign display_text = '<p>Swipe the craving cards, then quick-add the customer favorites without scrolling through a giant catalog.</p>'
-    assign display_initial_limit = 6
-  endif
 -%}
 
 <section
@@ -24,36 +14,10 @@
   data-lc-initial-limit="{{ display_initial_limit }}"
 >
   <div class="page-width">
-    <div class="lc-section-heading lc-section-heading--split">
-      <div>
-        {%- if display_eyebrow != blank -%}
-          <p class="lc-eyebrow">{{ display_eyebrow | escape }}</p>
-        {%- endif -%}
-        {%- if display_heading != blank -%}
-          <h2 id="LcFlavorsHeading-{{ section.id }}">{{ display_heading }}</h2>
-        {%- endif -%}
-      </div>
-      {%- if display_text != blank -%}
-        <div class="lc-section-heading__text rte">{{ display_text }}</div>
-      {%- endif -%}
-    </div>
+    <h2 id="LcFlavorsHeading-{{ section.id }}" class="lc-product-explorer__title">What are you craving?</h2>
 
     {%- if product_collection != blank and product_collection.products_count > 0 -%}
       <div class="lc-product-explorer__controls" data-lc-filters hidden>
-        <div class="lc-product-explorer__all-row">
-          <p class="lc-product-explorer__prompt">What are you craving?</p>
-          <button
-            type="button"
-            class="lc-product-filter-all is-active"
-            data-lc-product-filter="all"
-            aria-pressed="true"
-            aria-controls="LcProductGrid-{{ section.id }}"
-          >
-            <span>All categories</span>
-            <span class="lc-product-filter-all__count" data-lc-category-count="all">0</span>
-          </button>
-        </div>
-
         <div class="lc-product-explorer__categories" role="group" aria-label="Filter products by candy style">
           <button
             type="button"
@@ -129,7 +93,7 @@
         </div>
       </div>
 
-      <p class="lc-product-explorer__status" data-lc-filter-status role="status" aria-live="polite"></p>
+      <p class="lc-product-explorer__status visually-hidden" data-lc-filter-status role="status" aria-live="polite"></p>
 
       <ul id="LcProductGrid-{{ section.id }}" class="lc-product-explorer__grid" role="list" data-lc-product-grid>
         {%- for product in product_collection.products limit: 50 -%}

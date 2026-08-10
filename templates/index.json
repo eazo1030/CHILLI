@@ -33,9 +33,9 @@
     "lilys_flavor": {
       "type": "lilys-flavor-showcase",
       "settings": {
-        "eyebrow": "SHOP BY CRAVING",
-        "heading": "Pick your sweet-heat mood.",
-        "text": "<p>Swipe the craving cards, then quick-add the customer favorites without scrolling through a giant catalog.</p>",
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
         "collection": "all",
         "initial_limit": 6,
         "image_ratio": "square",
