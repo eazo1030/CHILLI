@@ -3,17 +3,18 @@
     "lilys_hero": {
       "type": "lilys-hero",
       "settings": {
-        "eyebrow": "SWEET • SOUR • SPICY",
-        "heading": "The candy aisle just got <em>hotter.</em>",
-        "text": "<p>Bold fruit flavor, tangy chamoy, and a warm chili finish that keeps you coming back for another handful.</p>",
-        "slideshow_collection": "new-duo-bundles",
-        "slideshow_limit": 5,
-        "product": "chili-sampler",
-        "image": "shopify://shop_images/IMG_4189.jpg",
-        "primary_label": "Shop best sellers",
-        "primary_link": "shopify://collections/new-duo-bundles",
-        "secondary_label": "Explore every flavor",
-        "secondary_link": "#lilys-flavors"
+        "eyebrow": "CHEWY CHILI CANDY",
+        "heading": "Sweet. Sour. Spicy.",
+        "text": "<p>Chamoy-coated gummy candy with a kick.</p>",
+        "primary_label": "Shop Candy",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "Build a Variety Pack",
+        "secondary_link": "shopify://products/variety-pack",
+        "rating_text": "4.7 stars from 1,446 real reviews",
+        "product": "chili-gusherz",
+        "desktop_image": "",
+        "mobile_image": "",
+        "image_alt": "Lily's Chilies chamoy gummy candy bags"
       }
     },
     "lilys_marquee": {
@@ -28,11 +29,11 @@
     "lilys_flavor": {
       "type": "lilys-flavor-showcase",
       "settings": {
-        "eyebrow": "FIND YOUR FAVORITE",
-        "heading": "Every sweet-heat craving, <em>sorted.</em>",
-        "text": "<p>Explore all of Lily's Chilies—from gummies and belts to fruit favorites, platters, and bulk packs.</p>",
+        "eyebrow": "SHOP BY CRAVING",
+        "heading": "Pick your sweet-heat mood.",
+        "text": "<p>Swipe the craving cards, then quick-add the customer favorites without scrolling through a giant catalog.</p>",
         "collection": "all",
-        "initial_limit": 8,
+        "initial_limit": 6,
         "image_ratio": "square",
         "show_secondary_image": true,
         "show_rating": true,
@@ -124,7 +125,6 @@
         "padding_bottom": 80
       }
     },
-
     "17074478967d24ad69": {
       "type": "apps",
       "settings": {
@@ -165,6 +165,166 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "lilys_ritual": {
+      "type": "lilys-ritual",
+      "blocks": {
+        "sweet": {
+          "type": "step",
+          "settings": {
+            "heading": "Sweet",
+            "text": "Bright fruit flavor lands first."
+          }
+        },
+        "sour": {
+          "type": "step",
+          "settings": {
+            "heading": "Sour",
+            "text": "Chamoy brings the mouthwatering tang."
+          }
+        },
+        "spicy": {
+          "type": "step",
+          "settings": {
+            "heading": "Spicy",
+            "text": "A warm chili finish keeps the bite alive."
+          }
+        }
+      },
+      "block_order": [
+        "sweet",
+        "sour",
+        "spicy"
+      ],
+      "settings": {
+        "eyebrow": "HOW LILY'S HITS",
+        "heading": "Sweet, sour, then the chili kick.",
+        "text": "<p>A quick three-step tasting story that explains the flavor without slowing shoppers down.</p>",
+        "button_label": "Taste the lineup",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "lilys_reviews_compact": {
+      "type": "lilys-compact-reviews",
+      "blocks": {
+        "review_brian_watermelon": {
+          "type": "review",
+          "settings": {
+            "title": "Delicious",
+            "quote": "These things are really good. I have purchased them several times. Highly recommend.",
+            "name": "Brian",
+            "meta": "Verified Buyer · United States"
+          }
+        },
+        "review_brian_strawberry": {
+          "type": "review",
+          "settings": {
+            "title": "Delicious",
+            "quote": "These things are really good but they seem to always come melted together. Still pretty tasty.",
+            "name": "Brian",
+            "meta": "Verified Buyer · United States"
+          }
+        },
+        "review_brian_gusherz": {
+          "type": "review",
+          "settings": {
+            "title": "Satisfied",
+            "quote": "These gushers are good. Unfortunately they came all melted together but what can you expect in the summertime. They were still pretty good.",
+            "name": "Brian s.",
+            "meta": "Verified Buyer · United States"
+          }
+        },
+        "photo_platter_kiara": {
+          "type": "photo",
+          "settings": {
+            "photo_url": "https://cdn.stamped.io/uploads/videos/0589f685996cdd0550a29532a7402c41.jpg",
+            "alt": "The Candy Platter - Customer Photo From Kiara Alvarez",
+            "caption": "The Candy Platter",
+            "width": 270,
+            "height": 480
+          }
+        },
+        "photo_variety_linda": {
+          "type": "photo",
+          "settings": {
+            "photo_url": "https://cdn.stamped.io/uploads/photos/171448_7566033584381_75f44e8b_3c3a_4e85_85bf_0642b4b9609d.jpg?v=",
+            "alt": "Variety Pack - Customer Photo From Linda Barela",
+            "caption": "Variety Pack",
+            "width": 1000,
+            "height": 753
+          }
+        }
+      },
+      "block_order": [
+        "review_brian_watermelon",
+        "review_brian_strawberry",
+        "review_brian_gusherz",
+        "photo_platter_kiara",
+        "photo_variety_linda"
+      ],
+      "settings": {
+        "eyebrow": "REAL REVIEWS",
+        "heading": "Sweet heat fans approve.",
+        "aggregate_rating": "4.7",
+        "review_count": "1,446",
+        "text": "<p>Real aggregate rating, verified review excerpts, and authentic customer photos from the existing Stamped reviews widget.</p>",
+        "cta_label": "Read all reviews",
+        "cta_link": "/pages/reviews"
+      }
+    },
+    "lilys_faq_newsletter": {
+      "type": "lilys-faq-newsletter",
+      "blocks": {
+        "spicy": {
+          "type": "faq",
+          "settings": {
+            "question": "How spicy is the candy?",
+            "answer": "<p>Lily's Chilies is made for a sweet, sour, gently spicy kick—not an extreme heat challenge.</p>"
+          }
+        },
+        "chamoy": {
+          "type": "faq",
+          "settings": {
+            "question": "What is chamoy?",
+            "answer": "<p>Chamoy is a tangy, fruity, chili-seasoned Mexican-style coating that gives candy its mouthwatering sweet-sour-spicy finish.</p>"
+          }
+        },
+        "shipping": {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly do orders ship?",
+            "answer": "<p>You will receive tracking when your order ships. Check the shipping policy for the current fulfillment window.</p>"
+          }
+        },
+        "storage": {
+          "type": "faq",
+          "settings": {
+            "question": "How should the candy be stored?",
+            "answer": "<p>Keep candy sealed in a cool, dry place away from direct sun. Let it settle at room temperature before opening.</p>"
+          }
+        },
+        "heat": {
+          "type": "faq",
+          "settings": {
+            "question": "What happens during hot-weather shipping?",
+            "answer": "<p>Warm weather can soften coated gummies in transit. If a package arrives warm, keep it sealed and let it cool before separating pieces.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "spicy",
+        "chamoy",
+        "shipping",
+        "storage",
+        "heat"
+      ],
+      "settings": {
+        "eyebrow": "CANDY QUESTIONS",
+        "heading": "Quick answers before the first bite.",
+        "newsletter_kicker": "NO POPUP NEEDED",
+        "newsletter_heading": "Get sweet heat in your inbox.",
+        "newsletter_text": "<p>Flavor drops, restocks, and chili-candy notes—only when there is something worth tasting.</p>"
+      }
     }
   },
   "order": [
@@ -172,11 +332,11 @@
     "lilys_marquee",
     "lilys_flavor",
     "lilys_editorial",
-    "featured_collection",
-    "image_with_text_PgVRwj",
+    "lilys_ritual",
+    "lilys_reviews_compact",
+    "lilys_faq_newsletter",
     "17074478967d24ad69",
     "1707447968d1e50687",
-    "1707448715ab2fd521",
     "170746486692797dcc"
   ]
 }

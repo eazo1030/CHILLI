@@ -6,6 +6,43 @@
 (() => {
   let frameRequested = false;
 
+  const initDiscountIntentGate = () => {
+    const root = document.documentElement;
+    root.classList.add('lc-discount-hold');
+
+    try {
+      const shownAt = Number(window.localStorage?.getItem('lcDiscountShownAt') || 0);
+      const frequencyCapMs = 7 * 24 * 60 * 60 * 1000;
+      if (shownAt && Date.now() - shownAt < frequencyCapMs) return;
+    } catch (error) {
+      // Storage can be unavailable in strict privacy modes; keep the intent gate.
+    }
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      root.classList.add('lc-discount-ready');
+      try { window.localStorage?.setItem('lcDiscountShownAt', String(Date.now())); } catch (error) {}
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('mouseout', handleExitIntent);
+    };
+
+    const handleScroll = () => {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (window.scrollY / scrollable >= 0.42) reveal();
+    };
+
+    const handleExitIntent = (event) => {
+      if (window.matchMedia('(max-width: 749px)').matches) return;
+      if (event.clientY <= 4 && !event.relatedTarget) reveal();
+    };
+
+    window.setTimeout(reveal, 20000);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('mouseout', handleExitIntent);
+  };
+
   const fitHeroToInitialViewport = (root) => {
     const viewportHeight = window.visualViewport?.height || window.innerHeight;
     const documentTop = root.getBoundingClientRect().top + window.scrollY;
@@ -296,6 +333,7 @@
     roots.forEach(initProductExplorer);
   };
 
+  initDiscountIntentGate();
   requestRender();
   initHeroSliders();
   initProductExplorers();
