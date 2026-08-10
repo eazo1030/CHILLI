@@ -50,81 +50,6 @@
         "button_link": "shopify://collections/new-duo-bundles"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Best sellers, <em>turned up.</em>",
-        "heading_size": "h1",
-        "description": "<p>Start with the customer favorites: two-packs for everyday snacking and the platter for sharing.</p>",
-        "show_description": true,
-        "description_style": "body",
-        "collection": "new-duo-bundles",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": true,
-        "enable_quick_add": true,
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
-    "image_with_text_PgVRwj": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_RT4KNr": {
-          "type": "heading",
-          "settings": {
-            "heading": "Sweet, sour, and just spicy enough.",
-            "heading_size": "h1"
-          }
-        },
-        "text_bAK9h7": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Lily's Chilies coats fruit candy with tangy chamoy and a warm chili blend. Grab a two-pack for yourself or put the full platter in the middle of the table.</p>",
-            "text_style": "body"
-          }
-        },
-        "button_TwreJY": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop the platter",
-            "button_link": "shopify://products/chili-sampler",
-            "button_style_secondary": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_RT4KNr",
-        "text_bAK9h7",
-        "button_TwreJY"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/IMG_4189.jpg",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-2",
-        "color_scheme": "scheme-2",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 80,
-        "padding_bottom": 80
-      }
-    },
     "17074478967d24ad69": {
       "type": "apps",
       "settings": {
@@ -133,29 +58,6 @@
     },
     "1707447968d1e50687": {
       "type": "apps",
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "1707448715ab2fd521": {
-      "type": "apps",
-      "blocks": {
-        "stamped_product_reviews_ugc_main_widget_mbHQik": {
-          "type": "shopify://apps/stamped-reviews/blocks/main-widget/a103faaf-2125-4b0e-89fa-de5149736723",
-          "settings": {
-            "animation": true,
-            "tags_exclude": "",
-            "tags_include": "",
-            "search": "",
-            "linkify": true,
-            "use_metafields": false,
-            "sku_tagtype": "sku"
-          }
-        }
-      },
-      "block_order": [
-        "stamped_product_reviews_ugc_main_widget_mbHQik"
-      ],
       "settings": {
         "include_margins": true
       }
@@ -240,8 +142,8 @@
             "photo_url": "https://cdn.stamped.io/uploads/videos/0589f685996cdd0550a29532a7402c41.jpg",
             "alt": "The Candy Platter - Customer Photo From Kiara Alvarez",
             "caption": "The Candy Platter",
-            "width": 270,
-            "height": 480
+            "width": "270",
+            "height": "480"
           }
         },
         "photo_variety_linda": {
@@ -250,8 +152,8 @@
             "photo_url": "https://cdn.stamped.io/uploads/photos/171448_7566033584381_75f44e8b_3c3a_4e85_85bf_0642b4b9609d.jpg?v=",
             "alt": "Variety Pack - Customer Photo From Linda Barela",
             "caption": "Variety Pack",
-            "width": 1000,
-            "height": 753
+            "width": "1000",
+            "height": "753"
           }
         }
       },
@@ -269,7 +171,7 @@
         "review_count": "1,446",
         "text": "<p>Real aggregate rating, verified review excerpts, and authentic customer photos from the existing Stamped reviews widget.</p>",
         "cta_label": "Read all reviews",
-        "cta_link": "/pages/reviews"
+        "cta_link": "shopify://pages/reviews"
       }
     },
     "lilys_faq_newsletter": {
