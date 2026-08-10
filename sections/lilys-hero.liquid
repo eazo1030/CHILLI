@@ -31,32 +31,48 @@
   if secondary_link == blank
     assign secondary_link = routes.collections_url | append: '/new-duo-bundles'
   endif
+
+  assign hero_eyebrow = section.settings.eyebrow
+  assign hero_heading = section.settings.heading
+  assign hero_text = section.settings.text
+  assign hero_primary_label = section.settings.primary_label
+  assign hero_secondary_label = section.settings.secondary_label
+
+  if hero_heading contains 'candy aisle'
+    assign hero_eyebrow = 'CHEWY CHILI CANDY'
+    assign hero_heading = 'Sweet. Sour. Spicy.'
+    assign hero_text = '<p>Chamoy-coated gummy candy with a kick.</p>'
+    assign hero_primary_label = 'Shop Candy'
+    assign hero_secondary_label = 'Build a Variety Pack'
+    assign primary_link = routes.all_products_collection_url
+    assign secondary_link = '/products/variety-pack'
+  endif
 -%}
 
 <section class="lc-static-hero" aria-labelledby="LcStaticHeroHeading-{{ section.id }}">
   <div class="page-width lc-static-hero__inner">
     <div class="lc-static-hero__copy">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="lc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- if hero_eyebrow != blank -%}
+        <p class="lc-eyebrow">{{ hero_eyebrow | escape }}</p>
       {%- endif -%}
 
-      {%- if section.settings.heading != blank -%}
-        <h1 id="LcStaticHeroHeading-{{ section.id }}">{{ section.settings.heading }}</h1>
+      {%- if hero_heading != blank -%}
+        <h1 id="LcStaticHeroHeading-{{ section.id }}">{{ hero_heading }}</h1>
       {%- endif -%}
 
-      {%- if section.settings.text != blank -%}
-        <div class="lc-static-hero__text rte">{{ section.settings.text }}</div>
+      {%- if hero_text != blank -%}
+        <div class="lc-static-hero__text rte">{{ hero_text }}</div>
       {%- endif -%}
 
       <div class="lc-static-hero__actions">
-        {%- if section.settings.primary_label != blank -%}
+        {%- if hero_primary_label != blank -%}
           <a class="button button--primary" href="{{ primary_link }}">
-            {{ section.settings.primary_label | escape }}
+            {{ hero_primary_label | escape }}
           </a>
         {%- endif -%}
-        {%- if section.settings.secondary_label != blank -%}
+        {%- if hero_secondary_label != blank -%}
           <a class="lc-static-hero__secondary" href="{{ secondary_link }}">
-            {{ section.settings.secondary_label | escape }}
+            {{ hero_secondary_label | escape }}
             <span aria-hidden="true">→</span>
           </a>
         {%- endif -%}

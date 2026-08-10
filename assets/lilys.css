@@ -1979,6 +1979,12 @@ body {
   margin-top: 0;
 }
 
+.template-index [id$="__featured_collection"],
+.template-index [id$="__image_with_text_PgVRwj"],
+.template-index [id$="__1707448715ab2fd521"] {
+  display: none !important;
+}
+
 .lc-static-hero {
   background:
     radial-gradient(circle at 82% 18%, rgba(244, 183, 64, 0.26), transparent 30rem),
