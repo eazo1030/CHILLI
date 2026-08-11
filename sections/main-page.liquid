@@ -15,8 +15,12 @@
 {%- endstyle -%}
 
 <div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ page.title | escape }}
+  <h1 class="main-page-title page-title h0{% if page.title == 'Store Locator' %} main-page-title--store-locator{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {%- if page.title == 'Store Locator' -%}
+      720 stores and growing... <a href="https://www.lilyschilies.com/pages/wholesale-accounts" class="main-page-title__link">Join the fun</a>
+    {%- else -%}
+      {{ page.title | escape }}
+    {%- endif -%}
   </h1>
   <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {{ page.content }}
