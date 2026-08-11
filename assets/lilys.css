@@ -938,7 +938,6 @@ body.lc-scrolled .shopify-section-header-sticky .header-wrapper {
   min-height: 6.2rem;
   padding: 1.2rem;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .lc-promise-bar__list li:last-child { border-right: 0; }

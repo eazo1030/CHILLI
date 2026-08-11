@@ -24,10 +24,10 @@
     "lilys_marquee": {
       "type": "lilys-marquee",
       "settings": {
-        "text_1": "SHIPS NATIONWIDE",
-        "text_2": "BOLD CHAMOY FLAVOR",
-        "text_3": "SECURE CHECKOUT",
-        "text_4": "MADE FOR SHARING"
+        "text_1": "Ships fast nationwide",
+        "text_2": "Made with Love in LA",
+        "text_3": "Bold Chamoy Flavor",
+        "text_4": "Sharing is caring"
       }
     },
     "lilys_flavor": {
