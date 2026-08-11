@@ -14,28 +14,18 @@
   }
 {%- endstyle -%}
 
-{%- liquid
-  assign selected_page = section.settings.page
-  assign is_store_locator_page = false
-  if selected_page.handle == 'a-store-locator-list' or selected_page.handle == 'store-locator' or selected_page.title contains 'Store Locator'
-    assign is_store_locator_page = true
-  endif
--%}
-
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width page-width--narrow section-{{ section.id }}-padding">
-    <h2 class="page-title {{ section.settings.heading_size }}{% if is_store_locator_page %} main-page-title--store-locator{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-      {%- if is_store_locator_page -%}
-        720 stores and growing... <a href="https://www.lilyschilies.com/pages/wholesale-accounts" class="main-page-title__link">Join the fun</a>
-      {%- elsif selected_page.title != blank -%}
-        {{ selected_page.title | escape }}
+    <h2 class="page-title {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {%- if section.settings.page.title != blank -%}
+        {{ section.settings.page.title | escape }}
       {%- else -%}
         {{ 'sections.page.title' | t }}
       {%- endif -%}
     </h2>
     <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-      {%- if selected_page.content != blank -%}
-        {{ selected_page.content }}
+      {%- if section.settings.page.content != blank -%}
+        {{ section.settings.page.content }}
       {%- else -%}
         <div class="page-placeholder-wrapper placeholder">
           {{ 'page' | placeholder_svg_tag: 'page-placeholder' }}

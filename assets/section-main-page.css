@@ -6,23 +6,6 @@
   margin-bottom: 3rem;
 }
 
-.main-page-title--store-locator {
-  font-size: clamp(3rem, 4.2vw, 5rem);
-  line-height: 1.08;
-  max-width: none;
-}
-
-.main-page-title__link {
-  color: currentColor;
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.12em;
-}
-
-.main-page-title__link:hover {
-  color: rgb(var(--color-link));
-}
-
 @media screen and (min-width: 750px) {
   .main-page-title {
     margin-bottom: 4rem;

@@ -14,20 +14,9 @@
   }
 {%- endstyle -%}
 
-{%- liquid
-  assign is_store_locator_page = false
-  if page.handle == 'a-store-locator-list' or page.handle == 'store-locator' or page.title contains 'Store Locator'
-    assign is_store_locator_page = true
-  endif
--%}
-
 <div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  <h1 class="main-page-title page-title h0{% if is_store_locator_page %} main-page-title--store-locator{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {%- if is_store_locator_page -%}
-      720 stores and growing... <a href="https://www.lilyschilies.com/pages/wholesale-accounts" class="main-page-title__link">Join the fun</a>
-    {%- else -%}
-      {{ page.title | escape }}
-    {%- endif -%}
+  <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ page.title | escape }}
   </h1>
   <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {{ page.content }}
